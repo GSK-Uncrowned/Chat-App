@@ -39,7 +39,7 @@ async function loadMessages(activeContact) {
         .from('chats')
         .select('*')
         .order('created_at', { ascending: true })
-        .or(`and(receiver_id.eq.${activeContact}, sender_id.eq.${user.id})and(receiver_id.eq.${user.id}, sender_id.eq.${activeContact})`);
+        .or(`and(receiver_id.eq.${activeContact}, sender_id.eq.${user.id}),and(receiver_id.eq.${user.id}, sender_id.eq.${activeContact})`);
 
     if (error) {
         alert('Error loading messages: ' + error.message);
@@ -49,11 +49,11 @@ async function loadMessages(activeContact) {
     messages.forEach((message) => {
         let div;
         if (messages.sender_id === user.id) {
-            const div = document.createElement('div');
-            div.className = 'incoming';
-        } else {
-            const div = document.createElement('div');
+            div = document.createElement('div');
             div.className = 'outgoing';
+        } else {
+            div = document.createElement('div');
+            div.className = 'incoming';
         }
         const p = document.createElement('p');
         output.appendChild(div);
