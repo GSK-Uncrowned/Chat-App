@@ -131,6 +131,7 @@ async function loadContacts(contactId) {
 
         tatay.dataset.contactId = contact.user_id;
 
+        if (user && contact.user_id === !user.id) {
         tatay.innerHTML = `
         <img src="assets/profile.svg" class="cntcPersonImg">
         <div class="cntcPersonInfo">
@@ -139,6 +140,7 @@ async function loadContacts(contactId) {
         </div>
     `
         container.appendChild(tatay);
+    }
     });
 }
 loadContacts();
