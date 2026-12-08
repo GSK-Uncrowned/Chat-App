@@ -92,43 +92,40 @@
         <div class="modal hide">
             <form class="signUp">
                 <div class="cntrl">
-                    <div class="esc">
-                    </div>
-                    <div class="full">
-                    </div>
-                    <div class="min">
-                    </div>
+                    <div class="esc" title="Close"></div>
+                    <div class="full"></div>
+                    <div class="min"></div>
                 </div>
                 <div class="formCustom">
                     <div class="signHeader">
                         <h1 class="kupal">Sign Up</h1>
+                        <p class="authSubtext">Create an account to start chatting</p>
                     </div>
-                    <input type="text" placeholder="Enter your username..." class="userInput">
-                    <input type="text" placeholder="Enter your email..." class="emailInput">
-                    <input type="password" placeholder="Enter your password..." class="passwordInput">
-                    <button class="signUpBtn">Sign Up</button>
-                    <p class="loginText">Already have an account? <span id="loginLink" class="link">Login</span>
-                    </p>
+                    <input type="text" placeholder="Enter your username..." class="userInput" autocomplete="username">
+                    <input type="email" placeholder="Enter your email..." class="emailInput" autocomplete="email">
+                    <input type="password" placeholder="Enter your password..." class="passwordInput"
+                        autocomplete="new-password">
+                    <button type="submit" class="signUpBtn">Sign Up</button>
+                    <p class="loginText">Already have an account? <span class="link">Login</span></p>
                 </div>
             </form>
+
             <form class="logIn hide">
                 <div class="cntrl">
-                    <div class="esc" id="mimi">
-                    </div>
-                    <div class="full" id="mimi">
-                    </div>
-                    <div class="min" id="mimi">
-                    </div>
+                    <div class="esc" title="Close"></div>
+                    <div class="full"></div>
+                    <div class="min"></div>
                 </div>
                 <div class="formCustom">
                     <div class="signHeader">
                         <h1 class="kupal">Log In</h1>
+                        <p class="authSubtext">Welcome back to ChatApp</p>
                     </div>
-                    <input type="text" placeholder="Enter your email..." class="emailInput">
-                    <input type="password" placeholder="Enter your password..." class="passwordInput">
-                    <button class="signUpBtn">Log In</button>
-                    <p class="loginText">Doesn't have an account? <span id="loginLink" class="link">Sign Up</span>
-                    </p>
+                    <input type="email" placeholder="Enter your email..." class="emailInput" autocomplete="email">
+                    <input type="password" placeholder="Enter your password..." class="passwordInput"
+                        autocomplete="current-password">
+                    <button type="submit" class="signUpBtn">Log In</button>
+                    <p class="loginText">Don't have an account? <span class="link">Sign Up</span></p>
                 </div>
             </form>
         </div>

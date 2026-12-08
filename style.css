@@ -415,131 +415,170 @@ body {
    8. MODALS
    ========================================================================== */
 
-/* ====================[ /modals /auth modal ]======================= */
-
 .modal {
     position: fixed;
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    background-color: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 16px;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
     justify-content: center;
     padding: 16px;
+    background-color: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(8px);
 }
+
 .modal.hide {
     display: none;
 }
-.signUp.hide {
+
+.modal .signUp,
+.modal .logIn {
+    width: 100%;
+    max-width: 420px;
+    background-color: #1e1e1e;
+    border: 1px solid #3A3B3C;
+    border-radius: 18px;
+    padding: 18px 22px 22px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    color: white;
+}
+
+.modal .signUp.hide,
+.modal .logIn.hide {
     display: none;
 }
-.logIn.hide {
-    display: none;
-}
+
 .formCustom {
     display: flex;
     flex-direction: column;
+    gap: 12px;
 }
 
-.formCustom input {
-    background-color: rgba(255, 255, 255, 0.1);
-    border: none;
-    outline: none;
-    color: white;
-    font-size: 12px;
-    padding: 8px 12px;
-    border-radius: 999px;
-    margin-bottom: 16px;
-    height: 48px;
-    width: 400px;
-    padding: 20px;
-}
-
-.formCustom button {
-    background-color: rgba(255, 255, 255, 0.1);
-    border: none;
-    outline: none;
-    color: white;
-    padding: 8px 12px;
-    border-radius: 999px;
-    height: 48px;
-    width: 400px;
-    cursor: pointer;
-    margin-bottom: 16px;
-}
-
-.formCustom button:hover {
-    background-color: rgba(255, 255, 255, 0.2);
+.signHeader {
+    margin-top: 4px;
+    margin-bottom: 6px;
+    text-align: center;
 }
 
 .kupal {
-    font-size: 48px;
+    font-size: 28px;
     font-weight: 700;
-    margin-bottom: 16px;
-    text-align: center;
+    line-height: 1.2;
+    margin-bottom: 4px;
+    color: white;
+}
+
+.authSubtext {
+    font-size: 13px;
+    color: #b0b3b8;
+}
+
+.formCustom input {
+    width: 100%;
+    height: 44px;
+    background-color: #3A3B3C;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    outline: none;
+    color: white;
+    font-size: 14px;
+    padding: 0 14px;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.formCustom input::placeholder {
+    color: #9ea3ab;
+}
+
+.formCustom input:focus {
+    background-color: #2f3031;
+    border-color: #007FFF;
+}
+
+.formCustom button {
+    width: 100%;
+    height: 44px;
+    margin-top: 4px;
+    background-color: #007FFF;
+    border: none;
+    border-radius: 12px;
+    outline: none;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.formCustom button:hover {
+    background-color: #0059B2;
+}
+
+.formCustom button:active {
+    transform: scale(0.99);
 }
 
 .loginText {
-    color: white;
-    font-size: 16px;
+    color: #b0b3b8;
+    font-size: 13px;
     text-align: center;
-    margin-bottom: 16px;
+    margin-top: 2px;
 }
 
 .link {
-    color: #357EC7;
+    color: #3b9eff;
+    font-weight: 600;
 }
+
 .link:hover {
-    color: #1E90FF;
+    color: #70b8ff;
+    text-decoration: underline;
     cursor: pointer;
 }
 
 /* =======================[ /modals /auth /mac larp ]========================= */
 .cntrl {
     display: flex;
+    align-items: center;
     gap: 8px;
-    background-color: rgba(0, 0, 0, 0);
-    border-radius: 16px 16px 0 0;
+    margin-bottom: 6px;
+}
+
+.esc,
+.full,
+.min {
+    height: 12px;
+    width: 12px;
+    border-radius: 50%;
+    transition: transform 0.12s ease, filter 0.12s ease;
 }
 
 .esc {
     background-color: #FF605C;
-    height: 16px;
-    width: 16px;
-    border-radius: 50%;
 }
 
 .esc:hover {
-    background-color: #FF3B30;
+    filter: brightness(0.9);
     cursor: pointer;
-    transform: scale(1.1);
+    transform: scale(1.15);
 }
 
 .full {
     background-color: #FFBD44;
-    height: 16px;
-    width: 16px;
-    border-radius: 50%;
 }
 
 .full:hover {
-    background-color: #FF9500;
+    filter: brightness(0.9);
     cursor: pointer;
-    transform: scale(1.1);
+    transform: scale(1.15);
 }
 
 .min {
     background-color: #00CA4E;
-    height: 16px;
-    width: 16px;
-    border-radius: 50%;
 }
 
 .min:hover {
-    background-color: #00C700;
+    filter: brightness(0.9);
     cursor: pointer;
-    transform: scale(1.1);
+    transform: scale(1.15);
 }
