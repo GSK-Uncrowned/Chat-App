@@ -48,7 +48,7 @@ async function loadMessages(activeContact) {
 
     messages.forEach((message) => {
         let div;
-        if (messages.sender_id === user.id) {
+        if (message.sender_id === user.id) {
             div = document.createElement('div');
             div.className = 'outgoing';
         } else {
