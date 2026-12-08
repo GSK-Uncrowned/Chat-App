@@ -33,13 +33,13 @@ function scrollOutputToBottom() {
 
   /*======================[ Load Messages ]====================*/
 
-async function loadMessages(contactId) {
+async function loadMessages(activeContact) {
     output.innerHTML = '';
     const { data: messages, error } = await supabaseClient
         .from('chats')
         .select('*')
         .order('created_at', { ascending: true })
-        .eq('contact_id', contactId);
+        .or(`and(receiver_id.eq.${activeContact}, sender_id.eq.${user.id})and(receiver_id.eq.${user.id}, sender_id.eq.${activeContact})`);
 
     if (error) {
         alert('Error loading messages: ' + error.message);
@@ -47,8 +47,14 @@ async function loadMessages(contactId) {
     }
 
     messages.forEach((message) => {
-        const div = document.createElement('div');
-        div.className = 'outgoing';
+        let div;
+        if (messages.sender_id === user.id) {
+            const div = document.createElement('div');
+            div.className = 'incoming';
+        } else {
+            const div = document.createElement('div');
+            div.className = 'outgoing';
+        }
         const p = document.createElement('p');
         output.appendChild(div);
         div.appendChild(p);
@@ -83,7 +89,8 @@ async function sendMessage() {
         .from('chats')
         .insert([{
             text: message,
-            contact_id: activeContact
+            receiver_id: activeContact,
+            sender_id: user.id
         }]);
 
     if (insertError) {
